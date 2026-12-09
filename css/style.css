@@ -1,0 +1,53 @@
+/* 枠線を含めて横幅を計算する */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: rgb(255, 247, 237);
+    text-align: center;
+    margin: 0;
+}
+
+.game {
+    border: 3px solid;
+    margin: 10px;
+    padding: 10px;
+}
+
+/* PCでは横並び */
+.game-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* ゲーム画像の共通スタイル */
+.geogesser, .splatoon {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 4 / 3;
+    min-width: 0;
+    border: 3px solid;
+    margin: 0;
+}
+
+.geogesser {
+    background-image: url(../images/geogesser.png);
+}
+
+.splatoon {
+    background-image: url(../images/splatoon.png);
+}
+
+/* スマートフォン・小さなタブレットでは縦並び */
+@media (max-width: 767px) {
+    .game-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+}
